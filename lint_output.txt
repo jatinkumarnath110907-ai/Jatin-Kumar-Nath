@@ -1,0 +1,39 @@
+﻿
+> aitlab@0.0.0 lint
+> eslint .
+
+
+C:\Users\HP\Downloads\aitlab\src\components\ChatWidget.jsx
+  15:7  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+  13 |   useEffect(() => {
+  14 |     if (isOpen && messages.length === 0) {
+> 15 |       setMessages([{ sender: 'bot', text: t('chat_welcome') }]);
+     |       ^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  16 |     }
+  17 |   }, [isOpen, messages, t]);
+  18 |                                                                                                                                               react-hooks/set-state-in-effect
+  21:5  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+  19 |   // Translate existing welcome messages if language changes
+  20 |   useEffect(() => {
+> 21 |     setMessages(msgs => msgs.map(m => {
+     |     ^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  22 |       // Very naive implementation for MVP: check if it's the 1st bot message
+  23 |       if(m.sender === 'bot' && msgs.indexOf(m) === 0) {
+  24 |          return { ...m, text: t('chat_welcome') };  react-hooks/set-state-in-effect
+
+Γ£û 2 problems (2 errors, 0 warnings)
+
